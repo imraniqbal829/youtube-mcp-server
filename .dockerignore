@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+.venv
+.cache
+.git
+.gitignore
+.pytest_cache
+**/__pycache__
+tests
+*.md
+!README.md
+results

@@ -1,0 +1,20 @@
+services:
+  youtube-mcp:
+    build: .
+    image: youtube-mcp:latest
+    container_name: youtube-mcp        # Claude Desktop config refers to this name
+    env_file:
+      - path: .env                     # YOUTUBE_API_KEY lives here (never in the image)
+        required: false
+    environment:
+      TZ: ${TZ:-Europe/Berlin}         # CSV file names use this clock; Pakistan: Asia/Karachi
+    ports:
+      # Only reachable from this laptop. Change MCP_HOST_PORT in .env if 8765 is taken.
+      - "127.0.0.1:${MCP_HOST_PORT:-8765}:8000"
+    volumes:
+      - yt-cache:/app/.cache           # cached API answers survive rebuilds
+      - ./results:/app/results         # every search saved as CSV in the project's results/ folder
+    restart: unless-stopped            # starts again whenever Docker Desktop starts
+
+volumes:
+  yt-cache:
